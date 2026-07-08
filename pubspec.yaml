@@ -35,6 +35,12 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Pacote para realizar requisições HTTP (API Open Library)
+  http: ^1.2.0
+
+  # Pacote para salvar os favoritos localmente no dispositivo
+  shared_preferences: ^2.2.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
