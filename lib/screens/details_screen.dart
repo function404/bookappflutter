@@ -9,39 +9,102 @@ class DetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Detalhes do Livro')),
-      body: Padding(
-        padding: const EdgeInsets.all(24.0),
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      appBar: AppBar(
+        title: const Text('Detalhes do Livro'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                book.coverUrl,
-                height: 250,
-                errorBuilder: (context, error, stackTrace) =>
-                    const Icon(Icons.book, size: 100),
+            Container(
+              height: 250,
+              width: 170,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.2),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: book.coverUrl.isNotEmpty
+                    ? Image.network(
+                        book.coverUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => _buildNoImage(),
+                      )
+                    : _buildNoImage(),
               ),
             ),
             const SizedBox(height: 24),
+            
             Text(
               book.title,
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 53, 104, 89),
+              ),
+            ),
+            const SizedBox(height: 8),
+            
+            Text(
+              book.author,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 18,
+                fontStyle: FontStyle.italic,
+                color: Color.fromARGB(255, 253, 85, 35),
+              ),
+            ),
+            const SizedBox(height: 24),
+            const Divider(),
+            const SizedBox(height: 16),
+            
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Sobre o livro:',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color.fromARGB(255, 53, 104, 89),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
-            Text(
-              'Autor: ${book.author}',
-              style: const TextStyle(fontSize: 18, color: Colors.grey),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Primeira publicação: ${book.year}',
-              style: const TextStyle(fontSize: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                book.summary,
+                style: const TextStyle(
+                  fontSize: 16,
+                  height: 1.5,
+                  color: Colors.black87,
+                ),
+                textAlign: TextAlign.justify,
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildNoImage() {
+    return Container(
+      color: Colors.grey[300],
+      child: const Icon(
+        Icons.book,
+        size: 60,
+        color: Colors.grey,
       ),
     );
   }
