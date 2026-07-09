@@ -28,7 +28,23 @@ class BookCard extends StatelessWidget {
               const Icon(Icons.book, size: 50),
         ),
         title: Text(book.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text(book.author, maxLines: 1),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              book.author,
+              maxLines: 1,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              book.summary,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
         trailing: IconButton(
           icon: Icon(
             isFavorite ? Icons.favorite : Icons.favorite_border,
@@ -39,9 +55,7 @@ class BookCard extends StatelessWidget {
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => DetailsScreen(book: book),
-            ),
+            MaterialPageRoute(builder: (context) => DetailsScreen(book: book)),
           );
         },
       ),
